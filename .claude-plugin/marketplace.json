@@ -14,6 +14,18 @@
       "source": "./plugins/homeassistant-lamp",
       "description": "Control office lamp via Home Assistant REST API",
       "version": "0.1.0"
+    },
+    {
+      "name": "enforce-bun",
+      "source": "./plugins/enforce-bun",
+      "description": "Enforce bun usage over npm/pnpm/yarn in JavaScript projects",
+      "version": "0.1.0"
+    },
+    {
+      "name": "enforce-uv",
+      "source": "./plugins/enforce-uv",
+      "description": "Enforce uv usage over pip/python in Python projects",
+      "version": "0.1.0"
     }
   ]
 }

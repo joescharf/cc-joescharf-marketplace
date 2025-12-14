@@ -1,0 +1,8 @@
+{
+  "name": "enforce-bun",
+  "version": "0.1.0",
+  "description": "Enforce bun usage over npm/pnpm/yarn in JavaScript projects",
+  "author": {
+    "name": "Joe Scharf"
+  }
+}

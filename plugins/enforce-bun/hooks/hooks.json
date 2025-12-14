@@ -1,0 +1,13 @@
+{
+  "hooks": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "preToolUse",
+          "command": "bun run ${CLAUDE_PLUGIN_ROOT}/hooks/pre_tool_use_bun.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "enforce-uv",
+  "version": "0.1.0",
+  "description": "Enforce uv usage over pip/python in Python projects",
+  "author": {
+    "name": "Joe Scharf"
+  }
+}
