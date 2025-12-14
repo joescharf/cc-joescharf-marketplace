@@ -1,0 +1,19 @@
+{
+  "name": "joescharf-marketplace",
+  "owner": {
+    "name": "Joe Scharf"
+  },
+  "metadata": {
+    "description": "Personal Claude Code marketplace with custom hooks, skills, and plugins",
+    "version": "1.0.0",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "homeassistant-lamp",
+      "source": "./plugins/homeassistant-lamp",
+      "description": "Control office lamp via Home Assistant REST API",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "url": "http://your-home-assistant:8123",
+  "token": "YOUR_LONG_LIVED_ACCESS_TOKEN_HERE",
+  "entity_id": "light.office_lamp"
+}
