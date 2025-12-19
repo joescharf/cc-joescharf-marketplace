@@ -1,0 +1,8 @@
+{
+  "name": "homeassistant",
+  "version": "0.1.0",
+  "description": "Home Assistant integrations for Claude Code",
+  "author": {
+    "name": "Joe Scharf"
+  }
+}

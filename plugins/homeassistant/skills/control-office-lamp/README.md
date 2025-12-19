@@ -14,11 +14,24 @@ homeassistant-lamp/
     └── lamp_control.py   # Control script with PEP 723 metadata
 ```
 
-## Installation
+## Configuration
 
-1. Copy this skill directory to `~/.claude/skills/homeassistant-lamp/`
-2. Copy `config.json.example` to `config.json`
-3. Edit `config.json` with your Home Assistant URL and token
+Create your config file at `~/.claude/skill-config/homeassistant-lamp/config.json`:
+
+```json
+{
+  "url": "http://your-home-assistant:8123",
+  "token": "YOUR_LONG_LIVED_ACCESS_TOKEN",
+  "entity_id": "light.office_lamp"
+}
+```
+
+This location persists across skill updates.
+
+**Config lookup order:**
+1. `HA_CONFIG_PATH` environment variable
+2. `~/.claude/skill-config/homeassistant-lamp/config.json` (recommended)
+3. `<skill-directory>/config.json` (fallback)
 
 ## Features
 

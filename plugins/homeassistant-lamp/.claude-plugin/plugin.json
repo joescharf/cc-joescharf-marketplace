@@ -1,8 +1,0 @@
-{
-  "name": "homeassistant-lamp",
-  "version": "0.1.0",
-  "description": "Control office lamp via Home Assistant REST API",
-  "author": {
-    "name": "Joe Scharf"
-  }
-}

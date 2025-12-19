@@ -1,5 +1,5 @@
 ---
-name: homeassistant-lamp
+name: control-office-lamp
 description: Control office lamp via Home Assistant. Use when the user asks to turn on, turn off, or toggle their office lamp, or check its status. Triggers on phrases like "turn on my lamp", "office light on/off", "toggle the lamp", or "is my lamp on".
 allowed-tools:
   - Bash
@@ -12,7 +12,7 @@ Control the office lamp through Home Assistant's REST API.
 
 ## Setup (First-Time Only)
 
-Before first use, create `config.json` in this skill's directory by copying `config.json.example`:
+Create your config file at `~/.claude/skill-config/control-office-lamp/config.json`:
 
 ```json
 {
@@ -22,36 +22,35 @@ Before first use, create `config.json` in this skill's directory by copying `con
 }
 ```
 
+This location persists across skill updates.
+
 To create a Long-Lived Access Token:
 1. Open Home Assistant -> Profile (bottom-left)
 2. Scroll to "Long-Lived Access Tokens" -> Create Token
 3. Copy the token into config.json
 
+**Config lookup order:**
+1. `HA_CONFIG_PATH` environment variable
+2. `~/.claude/skill-config/control-office-lamp/config.json` (recommended)
+3. `${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/config.json` (plugin root)
+4. `<script-directory>/../config.json` (fallback)
+
 ## Usage
 
-Run the control script from this skill's directory:
+The script is located relative to the plugin root using `${CLAUDE_PLUGIN_ROOT}`:
 
 ```bash
-# Navigate to skill directory first
-cd ~/.claude/skills/homeassistant-lamp
-
 # Turn lamp on
-uv run scripts/lamp_control.py on
+uv run "${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/scripts/lamp_control.py" on
 
 # Turn lamp off
-uv run scripts/lamp_control.py off
+uv run "${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/scripts/lamp_control.py" off
 
 # Toggle lamp state
-uv run scripts/lamp_control.py toggle
+uv run "${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/scripts/lamp_control.py" toggle
 
 # Check current status
-uv run scripts/lamp_control.py status
-```
-
-Alternatively, use the full path:
-
-```bash
-uv run ~/.claude/skills/homeassistant-lamp/scripts/lamp_control.py on
+uv run "${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/scripts/lamp_control.py" status
 ```
 
 ## Response Handling

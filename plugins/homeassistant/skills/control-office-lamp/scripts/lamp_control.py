@@ -15,21 +15,46 @@ from pathlib import Path
 
 
 def load_config() -> dict:
-    """Load configuration from config.json in skill directory."""
-    # Allow override via environment variable
+    """Load configuration from config.json.
+
+    Lookup order:
+    1. HA_CONFIG_PATH environment variable
+    2. ~/.claude/skill-config/control-office-lamp/config.json (persistent user config)
+    3. ${CLAUDE_PLUGIN_ROOT}/skills/control-office-lamp/config.json (plugin root)
+    4. <script-directory>/../config.json (fallback)
+    """
+    # 1. Environment variable override
     env_path = os.environ.get("HA_CONFIG_PATH")
     if env_path:
         config_path = Path(env_path)
-    else:
-        config_path = Path(__file__).parent.parent / "config.json"
+        if config_path.exists():
+            with open(config_path) as f:
+                return json.load(f)
 
-    if not config_path.exists():
-        print(f"Error: Config file not found at {config_path}", file=sys.stderr)
-        print("Create config.json with 'url' and 'token' fields.", file=sys.stderr)
-        sys.exit(1)
+    # 2. Persistent user config location
+    user_config_path = Path.home() / ".claude" / "skill-config" / "control-office-lamp" / "config.json"
+    if user_config_path.exists():
+        with open(user_config_path) as f:
+            return json.load(f)
 
-    with open(config_path) as f:
-        return json.load(f)
+    # 3. Plugin root config (using CLAUDE_PLUGIN_ROOT)
+    plugin_root = os.environ.get("CLAUDE_PLUGIN_ROOT")
+    if plugin_root:
+        plugin_config_path = Path(plugin_root) / "skills" / "control-office-lamp" / "config.json"
+        if plugin_config_path.exists():
+            with open(plugin_config_path) as f:
+                return json.load(f)
+
+    # 4. Script directory fallback
+    skill_config_path = Path(__file__).parent.parent / "config.json"
+    if skill_config_path.exists():
+        with open(skill_config_path) as f:
+            return json.load(f)
+
+    # No config found
+    print("Error: Config file not found.", file=sys.stderr)
+    print(f"Create config at: {user_config_path}", file=sys.stderr)
+    sys.exit(1)
 
 
 def call_service(action: str) -> dict:

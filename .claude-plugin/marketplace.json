@@ -10,9 +10,9 @@
   },
   "plugins": [
     {
-      "name": "homeassistant-lamp",
-      "source": "./plugins/homeassistant-lamp",
-      "description": "Control office lamp via Home Assistant REST API",
+      "name": "homeassistant",
+      "source": "./plugins/homeassistant",
+      "description": "Home Assistant integrations for Claude Code",
       "version": "0.1.0"
     },
     {

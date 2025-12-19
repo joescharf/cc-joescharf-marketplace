@@ -1,26 +1,37 @@
 {
-  "hooks": [
-    {
-      "matcher": "Bash",
-      "hooks": [
-        {
-          "type": "preToolUse",
-          "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/pre_tool_use_uv.py"
-        },
-        {
-          "type": "postToolUse",
-          "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/post_tool_use_uv.py"
-        }
-      ]
-    },
-    {
-      "matcher": "*",
-      "hooks": [
-        {
-          "type": "notification",
-          "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/notification_uv.py"
-        }
-      ]
-    }
-  ]
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/pre_tool_use_uv.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/post_tool_use_uv.py"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run ${CLAUDE_PLUGIN_ROOT}/hooks/notification_uv.py"
+          }
+        ]
+      }
+    ]
+  }
 }
