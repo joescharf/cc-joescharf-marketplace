@@ -1,0 +1,8 @@
+{
+  "name": "wt",
+  "version": "0.1.0",
+  "description": "Git worktree management with iTerm2 integration for macOS",
+  "author": {
+    "name": "Joe Scharf"
+  }
+}

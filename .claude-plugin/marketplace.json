@@ -26,6 +26,12 @@
       "source": "./plugins/enforce-uv",
       "description": "Enforce uv usage over pip/python in Python projects",
       "version": "0.1.0"
+    },
+    {
+      "name": "wt",
+      "source": "./plugins/wt",
+      "description": "Git worktree management with iTerm2 integration for macOS",
+      "version": "0.1.0"
     }
   ]
 }
